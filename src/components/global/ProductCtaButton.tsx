@@ -4,9 +4,10 @@ import { useHintaluStore } from '../../store/useHintaluStore';
 interface Props {
   mode: "whatsapp" | "modal-form";
   className?: string;
+  id?: string;
 }
 
-export function ProductCtaButton({ mode, className = "" }: Props) {
+export function ProductCtaButton({ mode, className = "", id }: Props) {
   const openModal = useHintaluStore((state) => state.openModal);
 
   const handleClick = () => {
@@ -19,6 +20,7 @@ export function ProductCtaButton({ mode, className = "" }: Props) {
 
   return (
     <button 
+      id={id}
       onClick={handleClick}
       className={`bg-[var(--color-hintalu-primary)] text-white px-6 py-2 rounded-full font-medium hover:bg-[var(--color-hintalu-primary-light)] transition-colors ${className}`}
     >

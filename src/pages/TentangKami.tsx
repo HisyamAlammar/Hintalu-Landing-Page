@@ -1,6 +1,11 @@
 import { COPY } from '../content/copy';
+import { useSEO } from '../hooks/useSEO';
 
 export function TentangKami() {
+  useSEO(
+    "Tentang Kami & Tim - Hintalu",
+    "Ketahui misi, founder credibility, dan status kepatuhan regulasi Phase 0 (Research & Pre-Pilot) dari platform agritech Hintalu."
+  );
   return (
     <div className="min-h-screen pt-32 pb-24 px-8 md:px-24 bg-[var(--color-hintalu-bg-light)] relative z-10">
       <div className="max-w-4xl mx-auto">

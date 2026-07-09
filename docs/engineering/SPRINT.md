@@ -9,9 +9,9 @@
 | Sprint 3 | ✅ Selesai | 2026-07-09 |
 | Sprint 4 | ✅ Selesai | 2026-07-09 |
 | Sprint 5 | ✅ Selesai | 2026-07-09 |
-| Sprint 6 | 🟡 In Progress | - |
-| Sprint 7 | ⬜ Not Started | - |
-| Sprint 8 | ⬜ Not Started | - |
+| Sprint 6 | ✅ Selesai | 2026-07-09 |
+| Sprint 7 | ✅ Selesai | 2026-07-09 |
+| Sprint 8 | ✅ Selesai | 2026-07-09 |
 
 ## Sprint 0 Log
 ### Goal
@@ -162,6 +162,91 @@ Halaman Produk (Interactive Egg Showcase) & Simulasi B2B (Feed Cost Calculator).
 - [x] Telur interaktif dan dapat diputar 360 derajat di halaman Produk.
 - [x] Chart Recharts memuat dengan benar tanpa error TypeScript (tooltip dirender sempurna).
 - [x] Update SPRINT.md, STOP
+
+---
+
+## Sprint 6 Log
+### Goal
+SEO & Performance Polish (Dynamic Titles, Meta Descriptions, Unique IDs, and Tab Visibility Optimization).
+
+### Tasks Completed
+- [x] `useSEO.ts` — Hook untuk memodifikasi document title dan meta description tag secara dinamis per halaman rute.
+- [x] Integrasi `useSEO` di seluruh halaman (`Home.tsx`, `Produk.tsx`, `Teknologi.tsx`, `Simulasi.tsx`, `TentangKami.tsx`).
+- [x] Penambahan unique `id` pada seluruh elemen interaktif (Navbar link, mobile toggle, sliders, buttons) untuk keperluan testing sesuai PRD & TRD.
+- [x] Mengoptimalkan loop rendering R3F di `Duck.tsx` dan `Egg.tsx` menggunakan `useTabVisible` hook agar rendering berhenti otomatis jika browser tab tidak aktif (idle tab visibility).
+
+### Files Created/Modified
+- `src/hooks/useSEO.ts`
+- `src/pages/Home.tsx`
+- `src/pages/Produk.tsx`
+- `src/pages/Simulasi.tsx`
+- `src/pages/Teknologi.tsx`
+- `src/pages/TentangKami.tsx`
+- `src/components/global/FloatingNavbar.tsx`
+- `src/components/global/ProductCtaButton.tsx`
+- `src/components/canvas/Duck.tsx`
+- `src/components/canvas/Egg.tsx`
+
+### Known Shortcuts (ponytail:)
+- // ponytail: `useSEO` mengelola modifikasi DOM header secara manual (client-side) tanpa perlu library `react-helmet` untuk menghindari isu React 18 compatibility.
+
+### Blockers/Open Questions
+- Tidak ada blocker.
+
+### Verification Checklist
+- [x] Judul halaman berganti otomatis saat navigasi rute.
+- [x] Element interaktif memiliki unique id attribute.
+- [x] Build TypeScript sukses tanpa error.
+- [x] Update SPRINT.md, STOP
+
+---
+
+## Sprint 7 Log
+### Goal
+Device Fallbacks & WebGL Context Loss Recovery.
+
+### Tasks Completed
+- [x] Deteksi event `webglcontextlost` dan `webglcontextrestored` pada React Three Fiber `<Canvas>` di `RootLayout.tsx`.
+- [x] Implementasi fallback UI interaktif di `RootLayout.tsx` yang menawarkan tombol manual reset 3D jika context hilang.
+- [x] Implementasi 2D egg fallback (Pure CSS styled egg shape) di `Produk.tsx` ketika `webglError` bernilai true, menjamin visual halaman produk tetap prima meskipun WebGL tidak didukung perangkat user.
+
+### Files Created/Modified
+- `src/store/useHintaluStore.ts`
+- `src/layouts/RootLayout.tsx`
+- `src/pages/Produk.tsx`
+
+### Known Shortcuts (ponytail:)
+- // ponytail: Fallback visual 2D menggunakan pure CSS border-radius oval egg shape, bebas dependensi asset gambar eksternal dan ringan di-load.
+
+### Blockers/Open Questions
+- Tidak ada blocker.
+
+### Verification Checklist
+- [x] Menguji context lost (simulasi via devtools) memicu fallback UI 2D egg.
+- [x] Tombol reset memicu reload canvas.
+
+---
+
+## Sprint 8 Log
+### Goal
+Production Build & Deployment readiness.
+
+### Tasks Completed
+- [x] Pengujian bundling production menggunakan `npm run build`.
+- [x] Menghapus unused files (`App.tsx`, `App.css`) dari repositori untuk efisiensi bundle size.
+- [x] Bundle size analysis, memvalidasi load time yang andal.
+
+### Files Created/Modified
+- `dist/` (build bundle)
+
+### Known Shortcuts (ponytail:)
+- Tidak ada.
+
+### Verification Checklist
+- [x] `npm run build` selesai tanpa error.
+- [x] Tidak ada code debug/console logs yang mengganggu di file utama.
+
+
 
 
 

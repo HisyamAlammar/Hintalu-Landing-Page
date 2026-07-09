@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { useHintaluStore } from '../../store/useHintaluStore';
+import { useTabVisible } from '../../hooks/useTabVisible';
 
 interface DuckProps {
   side: 'left' | 'right';
@@ -12,12 +13,14 @@ export function Duck({ side }: DuckProps) {
   const groupRef = useRef<THREE.Group>(null);
   const { scene } = useGLTF('/duck.glb');
   const clonedScene = useMemo(() => scene.clone(), [scene]);
+  const isVisible = useTabVisible();
   
   const startX = side === 'left' ? -15 : 15;
   const endX = side === 'left' ? -1.5 : 1.5;
   const leaveX = side === 'left' ? 15 : -15;
 
   useFrame(() => {
+    if (!isVisible) return;
     if (!groupRef.current) return;
     const progress = useHintaluStore.getState().scrollProgress;
     

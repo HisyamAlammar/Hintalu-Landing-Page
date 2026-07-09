@@ -15,6 +15,7 @@ interface HintaluStore {
   eggRotation: [number, number, number];
   isModalOpen: boolean;
   selectedPersona: "investor" | "peternak" | "buyer" | null;
+  webglError: boolean;
   
   setScrollProgress: (v: number) => void;
   setCameraPreset: (route: string) => void;
@@ -22,6 +23,7 @@ interface HintaluStore {
   openModal: () => void;
   closeModal: () => void;
   selectPersona: (p: HintaluStore["selectedPersona"]) => void;
+  setWebglError: (v: boolean) => void;
 }
 
 export const useHintaluStore = create<HintaluStore>((set) => ({
@@ -31,6 +33,7 @@ export const useHintaluStore = create<HintaluStore>((set) => ({
   eggRotation: [0, 0, 0],
   isModalOpen: false,
   selectedPersona: null,
+  webglError: false,
 
   setScrollProgress: (v) => set({ scrollProgress: v }),
   setCameraPreset: (route) => set({ cameraPreset: route }),
@@ -38,4 +41,5 @@ export const useHintaluStore = create<HintaluStore>((set) => ({
   openModal: () => set({ isModalOpen: true }),
   closeModal: () => set({ isModalOpen: false, selectedPersona: null }),
   selectPersona: (p) => set({ selectedPersona: p }),
+  setWebglError: (v) => set({ webglError: v }),
 }));

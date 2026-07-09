@@ -14,6 +14,13 @@
   --font-sans: 'Inter', system-ui, sans-serif;
 }
 
+body {
+  background-color: var(--color-hintalu-bg-light);
+  color: var(--color-hintalu-text-primary);
+  margin: 0;
+  font-family: var(--font-sans);
+}
+
 @layer utilities {
   .glass-panel {
     background: rgba(255, 255, 255, 0.12);

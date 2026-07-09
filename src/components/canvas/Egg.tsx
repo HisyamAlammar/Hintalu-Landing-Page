@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { useHintaluStore } from '../../store/useHintaluStore';
+import { useTabVisible } from '../../hooks/useTabVisible';
 
 export function Egg() {
   const groupRef = useRef<THREE.Group>(null);
@@ -10,6 +11,7 @@ export function Egg() {
   const isDragging = useRef(false);
   const previousMousePosition = useRef({ x: 0, y: 0 });
   const targetRotation = useRef(new THREE.Vector2(0, 0));
+  const isVisible = useTabVisible();
 
   useEffect(() => {
     const handlePointerDown = (e: PointerEvent) => {
@@ -38,6 +40,7 @@ export function Egg() {
   }, []);
 
   useFrame((_, delta) => {
+    if (!isVisible) return;
     if (!groupRef.current) return;
     const progress = useHintaluStore.getState().scrollProgress;
     
@@ -47,19 +50,27 @@ export function Egg() {
     
     // For routes other than Home, egg should probably be visible immediately
     // but for Sprint 3 we focus on Home's logic. We'll refine visibility per route later.
-    if (window.location.pathname === '/' || window.location.pathname === '') {
+    const preset = useHintaluStore.getState().cameraPreset;
+    const isProdRoute = preset.startsWith('/produk') || window.location.pathname.startsWith('/produk');
+    const isHomeRoute = preset === '/' || preset === '' || window.location.pathname === '/';
+
+    if (isHomeRoute) {
       if (progress > COLLISION_POINT) {
         const p = (progress - COLLISION_POINT) / (1 - COLLISION_POINT);
-        targetScale = THREE.MathUtils.clamp(p * 1.5, 0, 1.2);
+        targetScale = THREE.MathUtils.clamp(p * 20, 0, 18);
       }
-    } else if (window.location.pathname === '/produk') {
-      targetScale = 1.5;
+    } else if (isProdRoute) {
+      targetScale = 22; // scaled up to render as a large showcase egg
     }
     
     groupRef.current.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.1);
 
     const interactive = useHintaluStore.getState().eggInteractive;
-    if (interactive && window.location.pathname === '/produk') {
+    if (interactive && isProdRoute) {
+      if (!isDragging.current) {
+        // Idle rotation on Y axis when user is not dragging
+        targetRotation.current.y += delta * 0.3;
+      }
       groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetRotation.current.x, 0.1);
       groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetRotation.current.y, 0.1);
     } else {

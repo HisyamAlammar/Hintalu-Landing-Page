@@ -4,10 +4,16 @@ import { InfoTooltip } from '../components/global/InfoTooltip';
 import { ProductCtaButton } from '../components/global/ProductCtaButton';
 import { COPY } from '../content/copy';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
+import { useSEO } from '../hooks/useSEO';
 
 export function Simulasi() {
   const [input, setInput] = useState<SimulationInput>(DEFAULT_INPUT);
   const output = useMemo(() => calculateEconomics(input), [input]);
+
+  useSEO(
+    "Simulasi Stabilitas Feed Cost - Hintalu",
+    "Hitung dan bandingkan estimasi stabilitas biaya pakan sirkular Hintalu vs pakan konvensional pabrikan secara real-time."
+  );
 
   const chartData = [
     { name: 'Konvensional', cost: output.conventionalFeedCostPerEgg },
@@ -42,6 +48,7 @@ export function Simulasi() {
                 Jumlah Itik: <span className="font-bold text-[var(--color-hintalu-primary)]">{input.duckCount}</span>
               </label>
               <input
+                id="slider-duck-count"
                 type="range" min={10} max={500} step={10}
                 value={input.duckCount}
                 onChange={(e) => updateField('duckCount', Number(e.target.value))}
@@ -57,6 +64,7 @@ export function Simulasi() {
                 <InfoTooltip text={COPY.simulasi.tooltipInternal} />
               </label>
               <input
+                id="slider-feed-ratio"
                 type="range" min={0} max={80} step={5}
                 value={input.internalFeedRatio}
                 onChange={(e) => updateField('internalFeedRatio', Number(e.target.value))}
@@ -71,6 +79,7 @@ export function Simulasi() {
                 Harga Pakan Komersial (/kg): <span className="font-bold text-[var(--color-hintalu-primary)]">Rp {input.commercialFeedPricePerKg.toLocaleString('id-ID')}</span>
               </label>
               <input
+                id="slider-feed-price"
                 type="range" min={5000} max={20000} step={500}
                 value={input.commercialFeedPricePerKg}
                 onChange={(e) => updateField('commercialFeedPricePerKg', Number(e.target.value))}
@@ -140,7 +149,7 @@ export function Simulasi() {
           <p className="text-[var(--color-hintalu-text-muted)] mb-8 max-w-xl">
             Tingkatkan margin profit Anda dengan mengontrol biaya pakan secara mandiri.
           </p>
-          <ProductCtaButton mode="modal-form" />
+          <ProductCtaButton id="cta-sim-modal" mode="modal-form" />
         </div>
       </div>
     </div>

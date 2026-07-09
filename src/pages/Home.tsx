@@ -5,9 +5,15 @@ import { ScrollingCards } from '../components/ui/ScrollingCards';
 import { RoadmapValidasi } from '../components/ui/RoadmapValidasi';
 import { COPY } from '../content/copy';
 import { useHintaluStore } from '../store/useHintaluStore';
+import { useSEO } from '../hooks/useSEO';
 
 export function Home() {
   const openModal = useHintaluStore((state) => state.openModal);
+
+  useSEO(
+    "Hintalu - Pilih Masa Depan Peternakan Itik Anda",
+    "Hintalu membangun ekosistem Controlled Circular Feed Environment untuk menstabilkan feed cost per egg dan menghasilkan telur premium kaya Omega-3."
+  );
 
   return (
     <div className="w-full">
@@ -65,6 +71,7 @@ export function Home() {
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-8">Siap Melangkah?</h2>
           <div className="flex flex-col md:flex-row gap-4 justify-center">
             <Link
+              id="cta-branch-simulasi"
               to="/simulasi"
               className="px-8 py-3 rounded-full font-medium transition-colors"
               style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.3)', color: 'white' }}
@@ -72,6 +79,7 @@ export function Home() {
               Jelajahi Simulasi
             </Link>
             <Link
+              id="cta-branch-teknologi"
               to="/teknologi"
               className="px-8 py-3 rounded-full font-medium transition-colors"
               style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.3)', color: 'white' }}
@@ -79,6 +87,7 @@ export function Home() {
               Lihat Teknologi
             </Link>
             <button
+              id="cta-branch-modal"
               onClick={openModal}
               className="px-8 py-3 rounded-full font-bold shadow-lg transition-all hover:brightness-110"
               style={{ background: 'var(--color-hintalu-accent-gold)', color: 'white' }}

@@ -8,11 +8,11 @@ export function FloatingNavbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const links = [
-    { to: '/', label: 'Home' },
-    { to: '/produk', label: 'Produk' },
-    { to: '/teknologi', label: 'Teknologi' },
-    { to: '/simulasi', label: 'Simulasi' },
-    { to: '/tentang-kami', label: 'Tentang Kami' },
+    { to: '/', label: 'Home', id: 'nav-link-home' },
+    { to: '/produk', label: 'Produk', id: 'nav-link-produk' },
+    { to: '/teknologi', label: 'Teknologi', id: 'nav-link-teknologi' },
+    { to: '/simulasi', label: 'Simulasi', id: 'nav-link-simulasi' },
+    { to: '/tentang-kami', label: 'Tentang Kami', id: 'nav-link-tentang-kami' },
   ];
 
   return (
@@ -28,12 +28,14 @@ export function FloatingNavbar() {
             <Link
               key={link.to}
               to={link.to}
+              id={link.id}
               className={`hover:text-[var(--color-hintalu-primary)] transition-colors ${location.pathname === link.to ? 'text-[var(--color-hintalu-primary)]' : ''}`}
             >
               {link.label}
             </Link>
           ))}
           <button
+            id="nav-btn-collab"
             onClick={openModal}
             className="ml-2 bg-[var(--color-hintalu-primary)] text-white px-5 py-2 rounded-full hover:bg-[var(--color-hintalu-primary-light)] transition-colors text-sm"
           >
@@ -43,6 +45,7 @@ export function FloatingNavbar() {
 
         {/* Mobile hamburger — DESIGN §B.1 */}
         <button
+          id="nav-btn-mobile-toggle"
           onClick={() => setMenuOpen(!menuOpen)}
           className="md:hidden text-[var(--color-hintalu-text-primary)] p-1"
           aria-label="Menu"
@@ -64,6 +67,7 @@ export function FloatingNavbar() {
             <Link
               key={link.to}
               to={link.to}
+              id={`mobile-${link.id}`}
               onClick={() => setMenuOpen(false)}
               className={`py-1 hover:text-[var(--color-hintalu-primary)] transition-colors ${location.pathname === link.to ? 'text-[var(--color-hintalu-primary)]' : ''}`}
             >
@@ -71,6 +75,7 @@ export function FloatingNavbar() {
             </Link>
           ))}
           <button
+            id="nav-btn-mobile-collab"
             onClick={() => { openModal(); setMenuOpen(false); }}
             className="bg-[var(--color-hintalu-primary)] text-white px-5 py-2 rounded-full hover:bg-[var(--color-hintalu-primary-light)] transition-colors mt-2"
           >

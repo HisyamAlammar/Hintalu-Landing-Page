@@ -1,7 +1,13 @@
 import { COPY } from '../content/copy';
+import { useSEO } from '../hooks/useSEO';
 
 export function Teknologi() {
   const cards = COPY.home.coreValueCards;
+
+  useSEO(
+    "Teknologi & Infrastruktur Sirkular - Hintalu",
+    "Deep dive ke 4 pilar infrastruktur Hintalu: Sensor & Barn Monitoring, Circular Protein Loop, Biomass Loop, dan Early Warning Early Detection."
+  );
 
   return (
     <div className="min-h-screen pt-32 pb-24 px-8 md:px-24 bg-[var(--color-hintalu-bg-light)] relative z-10">
