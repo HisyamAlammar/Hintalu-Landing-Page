@@ -1,10 +1,18 @@
+import { HeroSplitScreen } from './home/HeroSplitScreen';
+import { BridgeTypography } from './home/BridgeTypography';
+
 export function Home() {
   return (
-    <div className="min-h-[200vh] pt-32 px-8 flex flex-col items-center">
-      <h1 className="text-4xl md:text-6xl font-bold text-center">Pilih Masa Depan<br />Peternakan Itik Anda</h1>
-      <p className="mt-8 text-[var(--color-hintalu-text-muted)] text-center max-w-2xl">
-        (Placeholder Hero - Sprint 1) Scroll down to test persistent Canvas & camera presets.
-      </p>
+    <div className="w-full flex flex-col">
+      <HeroSplitScreen />
+      <BridgeTypography />
+      <div className="min-h-screen bg-[var(--color-hintalu-bg-light)] flex flex-col items-center justify-center px-8 relative z-10">
+        <h2 className="text-4xl font-bold text-center">Kenapa Telur Hintalu?</h2>
+        <p className="mt-8 text-[var(--color-hintalu-text-muted)] text-center max-w-2xl">
+          Targeting Omega-3 Enrichment — nutrisi unggul, menyasar standar premium.<br />
+          Traceability penuh — setiap batch tercatat dari pakan hingga panen.
+        </p>
+      </div>
     </div>
   );
 }

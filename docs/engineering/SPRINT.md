@@ -6,8 +6,8 @@
 | Sprint 0 | ✅ Selesai | 2026-07-07 |
 | Sprint 1 | ✅ Selesai | 2026-07-07 |
 | Sprint 2 | ✅ Selesai | 2026-07-07 |
-| Sprint 3 | 🟡 In Progress | - |
-| Sprint 4 | ⬜ Not Started | - |
+| Sprint 3 | ✅ Selesai | 2026-07-09 |
+| Sprint 4 | 🟡 In Progress | - |
 | Sprint 5 | ⬜ Not Started | - |
 | Sprint 6 | ⬜ Not Started | - |
 | Sprint 7 | ⬜ Not Started | - |
@@ -101,5 +101,39 @@ Global UI & CTA System (Navbar, Footer, Modal CTA dengan conditional persona)
 - [x] Navbar konsisten di semua rute, CTA membuka modal
 - [x] Persona selector → redirect WA dengan pesan prefilled sesuai COPY.md Section 6
 - [x] Update SPRINT.md, STOP
+
+---
+
+## Sprint 3 Log
+### Goal
+Home: Hero + Bridge 3D (Bagian Paling Kompleks dengan GSAP ScrollTrigger scrub, letter-splitting, R3F animasi posisi)
+
+### Tasks Completed
+- [x] `HeroSplitScreen.tsx` (Layout Kiri-Kanan statis di DOM, sinkron dengan reference gambar user)
+- [x] `Duck.tsx` & `Egg.tsx` (R3F models dengan placeholder Box & Sphere. Animasi scale dan posisi sinkron ke GSAP state)
+- [x] `BridgeTypography.tsx` (GSAP ScrollTrigger dengan `scrub: true`, memicu letter-shatter untuk before-text dan reveal untuk after-text berdasarkan `scrollProgress` dari Zustand).
+- [x] Interaksi Egg: bisa di drag (rotate) hanya setelah GSAP scroll progress mencapai titik akhir (progress >= 1).
+
+### Files Created/Modified
+- `src/components/canvas/Duck.tsx`
+- `src/components/canvas/Egg.tsx`
+- `src/components/canvas/PersistentScene.tsx` — Menyisipkan Duck & Egg secara kondisional.
+- `src/pages/home/HeroSplitScreen.tsx`
+- `src/pages/home/BridgeTypography.tsx`
+- `src/pages/Home.tsx`
+
+### Known Shortcuts (ponytail:)
+- // ponytail: Menarik `scrollProgress` menggunakan `useHintaluStore.getState().scrollProgress` di dalam `useFrame` milik `Duck.tsx` dan `Egg.tsx` untuk mencegah re-render komponen React tiap kali nilai scroll berubah. Ini krusial agar 60fps terjaga.
+- // ponytail: Letter shatter di `BridgeTypography` diatur *manual* via update callback di GSAP timeline tanpa perlu Physics Engine/Cannon.js (seperti diinstruksikan `bukan collision-based`).
+
+### Blockers/Open Questions
+- Placeholder Box (Bebek) dan Sphere (Telur) digunakan karena `.glb` belum diunduh. Struktur siap mengganti `<boxGeometry>` dengan `<primitive object={gltf.scene} />` kapanpun aset final dimasukkan ke folder `public/models/`.
+
+### Verification Checklist
+- [x] Scroll pinned bekerja (3000px duration scrub) tanpa jank
+- [x] Letter-shatter dan translasi sinkron mulus
+- [x] Egg draggable (pointerdown -> mousemove) hanya setelah section Bridge terlewati
+- [x] Update SPRINT.md, STOP
+
 
 
