@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --color-hintalu-primary: #1F4D3D;
+  --color-hintalu-primary-light: #4A8B6F;
+  --color-hintalu-conventional: #8A8478;
+  --color-hintalu-accent-gold: #D4A94E;
+  --color-hintalu-bg-light: #FAF8F3;
+  --color-hintalu-bg-dark: #12201A;
+  --color-hintalu-text-primary: #1A1A1A;
+  --color-hintalu-text-muted: #6B6B6B;
+  --color-hintalu-projected: #B0A48F;
+}
+
+@layer utilities {
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 24px;
+  }
+}
