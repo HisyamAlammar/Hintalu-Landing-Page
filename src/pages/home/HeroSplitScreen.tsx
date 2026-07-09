@@ -1,41 +1,62 @@
+import { COPY } from '../../content/copy';
+
 export function HeroSplitScreen() {
   return (
-    <section className="relative w-full h-screen flex flex-col md:flex-row">
+    <section
+      className="w-full h-screen flex flex-col md:flex-row overflow-hidden"
+      style={{ position: 'relative', zIndex: 10 }}
+    >
       {/* Kiri - Konvensional */}
-      <div className="flex-1 bg-[var(--color-hintalu-bg-light)] flex items-center justify-center relative p-8">
-        <div className="absolute inset-0 opacity-10 flex items-center justify-center pointer-events-none">
-          <div className="w-64 h-32 border-4 border-dashed border-[var(--color-hintalu-conventional)] rounded-xl flex items-center justify-center text-[var(--color-hintalu-conventional)] font-bold text-xl text-center p-4">
-            Conventional Carton Placeholder
-          </div>
-        </div>
-        <div className="relative z-10 text-center md:text-right md:pr-12 md:border-r border-gray-300">
-          <h2 className="text-3xl md:text-5xl font-bold text-gray-800 leading-tight">
-            Ketergantungan pakan pabrikan.<br />
-            <span className="text-[var(--color-hintalu-conventional)]">Biaya naik-turun tak terkendali.</span>
+      <div
+        className="flex-1 flex flex-col justify-end p-8 md:p-16"
+        style={{ background: 'var(--color-hintalu-bg-light)' }}
+      >
+        <div className="mb-24 md:mb-32">
+          <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: 'var(--color-hintalu-conventional)' }}>
+            Konvensional
+          </p>
+          <h2 className="text-xl md:text-2xl lg:text-3xl font-semibold leading-snug" style={{ color: 'var(--color-hintalu-conventional)' }}>
+            {COPY.home.heroSubKiri}
           </h2>
         </div>
       </div>
       
       {/* Kanan - Hintalu */}
-      <div className="flex-1 bg-[#F59030] flex items-center justify-center relative p-8">
-        <div className="absolute inset-0 opacity-10 flex items-center justify-center pointer-events-none">
-          <div className="w-64 h-32 border-4 border-dashed border-white rounded-xl flex items-center justify-center text-white font-bold text-xl text-center p-4">
-            Premium Carton Placeholder
-          </div>
-        </div>
-        <div className="relative z-10 text-center md:text-left md:pl-12">
-          <h2 className="text-3xl md:text-5xl font-bold text-white leading-tight">
-            Controlled Circular Feed Environment.<br />
-            <span className="text-[#FFECC7]">Pakan terkontrol, biaya terukur.</span>
+      <div
+        className="flex-1 flex flex-col justify-end p-8 md:p-16"
+        style={{ background: 'var(--color-hintalu-primary)' }}
+      >
+        <div className="mb-24 md:mb-32">
+          <p className="text-xs font-semibold uppercase tracking-widest text-white/60 mb-4">
+            Hintalu
+          </p>
+          <h2 className="text-xl md:text-2xl lg:text-3xl font-semibold text-white leading-snug">
+            {COPY.claimSafe.circularFeedEnvironment}.
+            <br />
+            <span style={{ color: 'var(--color-hintalu-accent-gold)' }}>
+              Pakan terkontrol, biaya terukur.
+            </span>
           </h2>
         </div>
       </div>
       
-      {/* Center Headline */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center w-full max-w-4xl px-4 pointer-events-none">
-        <h1 className="text-4xl md:text-7xl font-black text-center tracking-tight bg-white/90 backdrop-blur-md px-8 md:px-12 py-6 rounded-[3rem] shadow-2xl">
-          Pilih Masa Depan<br/>Peternakan Itik Anda
-        </h1>
+      {/* Center Headline — positioned at top-center, not overlapping side texts */}
+      <div className="absolute inset-x-0 top-0 flex items-center justify-center h-full pointer-events-none px-4">
+        <div className="text-center">
+          <h1
+            className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-black tracking-tight leading-tight px-6 md:px-12 py-4 md:py-6 rounded-3xl shadow-2xl"
+            style={{
+              background: 'rgba(255, 255, 255, 0.92)',
+              backdropFilter: 'blur(20px)',
+              WebkitBackdropFilter: 'blur(20px)',
+              color: 'var(--color-hintalu-text-primary)',
+            }}
+          >
+            Pilih Masa Depan
+            <br />
+            Peternakan Itik Anda
+          </h1>
+        </div>
       </div>
     </section>
   );

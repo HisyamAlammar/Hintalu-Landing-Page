@@ -59,11 +59,11 @@ export function Egg() {
     groupRef.current.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.1);
 
     const interactive = useHintaluStore.getState().eggInteractive;
-    if (interactive && (window.location.pathname === '/' || window.location.pathname === '')) {
+    if (interactive && window.location.pathname === '/produk') {
       groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetRotation.current.x, 0.1);
       groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetRotation.current.y, 0.1);
     } else {
-      groupRef.current.rotation.y += delta * 0.2;
+      groupRef.current.rotation.y += delta * 0.4;
     }
   });
 

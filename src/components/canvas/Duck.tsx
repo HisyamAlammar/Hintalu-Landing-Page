@@ -13,9 +13,9 @@ export function Duck({ side }: DuckProps) {
   const { scene } = useGLTF('/duck.glb');
   const clonedScene = useMemo(() => scene.clone(), [scene]);
   
-  const startX = side === 'left' ? -8 : 8;
+  const startX = side === 'left' ? -15 : 15;
   const endX = side === 'left' ? -1.5 : 1.5;
-  const leaveX = side === 'left' ? 8 : -8;
+  const leaveX = side === 'left' ? 15 : -15;
 
   useFrame(() => {
     if (!groupRef.current) return;
@@ -31,15 +31,15 @@ export function Duck({ side }: DuckProps) {
     }
 
     groupRef.current.position.x = currentX;
-    groupRef.current.position.y = Math.sin(progress * Math.PI * 4) * 0.2; // bobbing
+    groupRef.current.position.y = -1.5 + Math.sin(progress * Math.PI * 4) * 0.2; // bobbing centered at -1.5
     
     const targetYRot = side === 'left' ? Math.PI / 2 : -Math.PI / 2;
     groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetYRot, 0.1);
   });
 
   return (
-    <group ref={groupRef} position={[startX, 0, 0]}>
-      <primitive object={clonedScene} scale={1} />
+    <group ref={groupRef} position={[startX, -1.5, 0]}>
+      <primitive object={clonedScene} scale={3} />
     </group>
   );
 }

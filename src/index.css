@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -10,6 +11,7 @@
   --color-hintalu-text-primary: #1A1A1A;
   --color-hintalu-text-muted: #6B6B6B;
   --color-hintalu-projected: #B0A48F;
+  --font-sans: 'Inter', system-ui, sans-serif;
 }
 
 @layer utilities {
@@ -19,5 +21,34 @@
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 24px;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Infinite scrolling cards animation — DESIGN §B.2 Section 4, TRD §6.1 */
+@keyframes scroll-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll-x {
+  animation: scroll-x 30s linear infinite;
+}
+
+/* Prefers-reduced-motion fallback — TRD §6.3, DESIGN §A.7 */
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll-x {
+    animation: none;
+  }
+  .letter-before,
+  .letter-after {
+    transition: none !important;
   }
 }

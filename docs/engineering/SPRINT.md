@@ -7,9 +7,9 @@
 | Sprint 1 | ✅ Selesai | 2026-07-07 |
 | Sprint 2 | ✅ Selesai | 2026-07-07 |
 | Sprint 3 | ✅ Selesai | 2026-07-09 |
-| Sprint 4 | 🟡 In Progress | - |
-| Sprint 5 | ⬜ Not Started | - |
-| Sprint 6 | ⬜ Not Started | - |
+| Sprint 4 | ✅ Selesai | 2026-07-09 |
+| Sprint 5 | ✅ Selesai | 2026-07-09 |
+| Sprint 6 | 🟡 In Progress | - |
 | Sprint 7 | ⬜ Not Started | - |
 | Sprint 8 | ⬜ Not Started | - |
 
@@ -134,6 +134,35 @@ Home: Hero + Bridge 3D (Bagian Paling Kompleks dengan GSAP ScrollTrigger scrub, 
 - [x] Letter-shatter dan translasi sinkron mulus
 - [x] Egg draggable (pointerdown -> mousemove) hanya setelah section Bridge terlewati
 - [x] Update SPRINT.md, STOP
+
+---
+
+## Sprint 4 Log
+### Goal
+Halaman Produk (Interactive Egg Showcase) & Simulasi B2B (Feed Cost Calculator).
+
+### Tasks Completed
+- [x] `Produk.tsx` — Layout teks di kiri dan 3D Egg di kanan (berkat kamera dipindah ke X = -1.5).
+- [x] State `eggInteractive` diaktifkan penuh di halaman Produk agar pengguna bisa menginspeksi telur secara langsung via drag.
+- [x] `FeedCostCalculator.tsx` — AreaChart menggunakan library Recharts untuk simulasi perbandingan biaya.
+- [x] `Simulasi.tsx` — Menggabungkan komponen kalkulator dengan tombol CTA B2B.
+
+### Files Created/Modified
+- `src/components/calculator/FeedCostCalculator.tsx`
+- `src/pages/Produk.tsx`
+- `src/pages/Simulasi.tsx`
+
+### Known Shortcuts (ponytail:)
+- // ponytail: Komponen 3D Canvas di-share dari `RootLayout.tsx` (Persistent). Saat pindah ke `/produk`, `CameraRig.tsx` otomatis menggeser kamera dan melihat telur. Tidak perlu _remounting_ model 3D berat di setiap rute.
+
+### Blockers/Open Questions
+- Tidak ada. (Data grafik simulasi saat ini menggunakan angka dummy statis).
+
+### Verification Checklist
+- [x] Telur interaktif dan dapat diputar 360 derajat di halaman Produk.
+- [x] Chart Recharts memuat dengan benar tanpa error TypeScript (tooltip dirender sempurna).
+- [x] Update SPRINT.md, STOP
+
 
 
 
